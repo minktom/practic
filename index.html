@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Practic Romantic — Bútormanufaktúra</title>
+<meta name="description" content="Practic Romantic Bútormanufaktúra — egyedi tömör fenyő és kovácsoltvas bútorok Sárkány Pétertől. Konyhák, gyerekszobák, szekreterek romantikus stílusban." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --fg: #2A1F1A;
+    --muted: #6E5F54;
+    --primary: #7C3F4E;
+    --primary-fg: #FAF7F2;
+    --accent: #A07955;
+    --border: #E5DDD3;
+    --card: #FFFFFF;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--fg);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Navbar */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px;
+  }
+  .brand { font-family: var(--serif); font-size: 22px; color: var(--primary); font-weight: 600; }
+  .brand small { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: 0.25em; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { font-size: 14px; color: var(--fg); opacity: 0.8; transition: color .2s; }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-cta {
+    border: 1px solid rgba(124,63,78,0.3);
+    color: var(--primary);
+    padding: 8px 18px; border-radius: 999px; font-size: 13px;
+    transition: all .2s;
+  }
+  .nav-cta:hover { background: var(--primary); color: var(--primary-fg); }
+  @media (max-width: 860px) { .nav-links, .nav-cta { display: none; } }
+
+  /* Hero */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; z-index: 0;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(250,247,242,0.4) 0%, rgba(250,247,242,0.5) 50%, rgba(250,247,242,0.95) 100%);
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 880px; padding: 120px 32px 80px; text-align: center;
+  }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--primary); margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 7vw, 96px);
+    color: var(--fg); margin-bottom: 32px;
+  }
+  .hero h1 em { color: var(--primary); font-style: italic; }
+  .hero p {
+    font-size: 18px; color: rgba(42,31,26,0.85);
+    max-width: 640px; margin: 0 auto 40px;
+  }
+  .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 16px 32px;
+    border-radius: 999px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: all .25s;
+  }
+  .btn-primary { background: var(--primary); color: var(--primary-fg); box-shadow: 0 8px 24px rgba(124,63,78,0.25); }
+  .btn-primary:hover { background: #6A3543; transform: translateY(-1px); }
+  .btn-outline { border: 1px solid rgba(124,63,78,0.4); color: var(--primary); background: rgba(250,247,242,0.6); }
+  .btn-outline:hover { background: var(--primary); color: var(--primary-fg); }
+
+  /* Section */
+  section { padding: 112px 32px; }
+  .container { max-width: 1280px; margin: 0 auto; }
+  .section-head { text-align: center; margin-bottom: 72px; }
+  .section-head h2 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 16px; }
+  .section-head p { color: var(--muted); max-width: 640px; margin: 0 auto; font-size: 16px; }
+
+  /* Values */
+  .values { background: var(--bg); }
+  .values-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+  }
+  .value { text-align: center; padding: 24px; }
+  .value-num {
+    font-family: var(--serif); font-size: 40px; font-style: italic; color: var(--primary); margin-bottom: 12px;
+  }
+  .value h3 { font-size: 24px; margin-bottom: 12px; }
+  .value p { color: var(--muted); font-size: 15px; }
+  @media (max-width: 860px) { .values-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Products */
+  .products { background: rgba(229,221,211,0.3); }
+  .product {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+    align-items: center; margin-bottom: 96px;
+  }
+  .product:last-child { margin-bottom: 0; }
+  .product.reverse > .product-img { order: 2; }
+  .product-img { overflow: hidden; border-radius: 8px; box-shadow: 0 20px 60px rgba(42,31,26,0.15); }
+  .product-img img { aspect-ratio: 4/5; object-fit: cover; transition: transform .8s; }
+  .product-img:hover img { transform: scale(1.04); }
+  .product-text .eyebrow { text-align: left; margin-bottom: 16px; }
+  .product-text h3 { font-size: clamp(32px, 4vw, 44px); margin-bottom: 24px; color: var(--fg); }
+  .product-text p { color: rgba(42,31,26,0.8); margin-bottom: 16px; font-size: 16px; }
+  @media (max-width: 860px) {
+    .product, .product.reverse { grid-template-columns: 1fr; gap: 32px; }
+    .product.reverse > .product-img { order: 0; }
+  }
+
+  /* Master */
+  .master { background: var(--bg); }
+  .master-grid { display: grid; grid-template-columns: 2fr 3fr; gap: 64px; align-items: center; }
+  .master-img { position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 24px 60px rgba(42,31,26,0.2); }
+  .master-img img { aspect-ratio: 3/4; object-fit: cover; }
+  .master-text h2 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 24px; }
+  .master-text p { color: rgba(42,31,26,0.85); margin-bottom: 16px; }
+  .quote {
+    font-family: var(--serif); font-style: italic; font-size: 28px;
+    color: var(--primary); margin-top: 32px; padding-left: 24px;
+    border-left: 3px solid var(--primary);
+  }
+  @media (max-width: 860px) { .master-grid { grid-template-columns: 1fr; } }
+
+  /* Gallery */
+  .gallery { background: rgba(229,221,211,0.3); }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+  }
+  .gallery-grid a {
+    overflow: hidden; border-radius: 4px; aspect-ratio: 1;
+  }
+  .gallery-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .gallery-grid a:hover img { transform: scale(1.08); }
+  @media (max-width: 1024px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Testimonial */
+  .testimonial { background: var(--primary); color: var(--primary-fg); text-align: center; }
+  .testimonial blockquote {
+    font-family: var(--serif); font-style: italic; font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.4; max-width: 880px; margin: 0 auto 32px;
+  }
+  .testimonial cite { font-style: normal; letter-spacing: 0.3em; text-transform: uppercase; font-size: 12px; opacity: 0.8; }
+
+  /* Contact */
+  .contact { background: var(--bg); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+  .contact-row { display: flex; gap: 16px; align-items: flex-start; }
+  .contact-row .label { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .contact-row .value { font-size: 18px; }
+  .contact-row .value a:hover { color: var(--primary); }
+  .contact-img img { aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; box-shadow: 0 16px 48px rgba(42,31,26,0.15); }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  /* Footer */
+  footer { background: #2A1F1A; color: rgba(250,247,242,0.7); padding: 48px 32px; text-align: center; font-size: 14px; }
+  footer .brand { color: var(--primary-fg); margin-bottom: 12px; }
+  footer a:hover { color: var(--primary-fg); }
+
+  /* Anim */
+  .fade-up { opacity: 0; transform: translateY(20px); animation: fadeUp .8s ease-out forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">Practic Romantic<small>Bútormanufaktúra · anno 1992</small></a>
+    <nav class="nav-links">
+      <a href="#udvozlet">Üdvözlet</a>
+      <a href="#butorok">Bútorok</a>
+      <a href="#magamrol">Kik vagyunk?</a>
+      <a href="#jellemzok">Miért minket?</a>
+      <a href="#velemenyek">Rólunk mondták</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+    </nav>
+    <a class="nav-cta" href="tel:+36209429344">+36 20 942 9344</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img src="images/hero.jpg" alt="Practic Romantic műhely" />
+  <div class="hero-content" id="udvozlet">
+    <p class="eyebrow fade-up">Egyedi · Kézműves · Tömörfa · Anno 1992</p>
+    <h1 class="fade-up" style="animation-delay:.1s">Practic <em>Romantic</em><br>Bútormanufaktúra</h1>
+    <p class="fade-up" style="animation-delay:.2s">A Practic Romantic Bútormanufaktúránál büszkék vagyunk mindenre, amit alkotunk és alkothatunk. Habár az iparág óriási változásokon ment át az utóbbi időben, mi még hiszünk azokban a dolgokban, mint a részletekre való odafigyelés, bútoraink minősége és a baráti együttműködés a megrendelőinkkel.</p>
+    <div class="cta-row fade-up" style="animation-delay:.3s">
+      <a class="btn btn-primary" href="#butorok">Fedezze fel bútorainkat</a>
+      <a class="btn btn-outline" href="#kapcsolat">Kapcsolat</a>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="butorok">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Termékeink</p>
+      <h2>Amit a Practic Romantic készít</h2>
+      <p>Nézzen körbe a műhelyünkben — minden bútor a megrendelő igényeire szabva, kézi munkával készül.</p>
+    </div>
+
+    <div class="product">
+      <div class="product-img">
+        <img src="images/kitchen.jpg" alt="Egyedi konyhabútor" />
+      </div>
+      <div class="product-text">
+        <p class="eyebrow">01 — Konyha</p>
+        <h3>Egyedi konyhabútor</h3>
+        <p>Egy jól működő szép konyha mindig a lakótér középpontjává válik, tehát fontos, hogy megfelelő körültekintéssel és aprólékos tervezőmunkával készüljön el a konyha funkcionális- és esztétikai koncepciója.</p>
+        <p>Műhelyemben készülő konyhák sajátossága az, hogy a modul konyháktól eltérően minden rendelkezésre álló helyszín méreteihez, adottságaihoz és a megrendelő elképzeléseihez tud maradéktalanul alkalmazkodni. A konyhák alsó részét úgy tervezem, hogy alkalmas legyen a korszerű euromodulok befogadására (tűzhely, sütő, mosogatógép, stb.), de mégis legyen jelen a régi idők hangulatát tükröző dekorációs rendszer.</p>
+        <p>A polc- vagy szekrényrendszernél a napjainkban szokásos megoldásokhoz képest sokkal változatosabb frontok kialakítását javaslom, ami segít a hangulatos középpont megteremtésében.</p>
+      </div>
+    </div>
+
+    <div class="product reverse">
+      <div class="product-img">
+        <img src="images/children.jpg" alt="Egyedi gyerekszoba" />
+      </div>
+      <div class="product-text">
+        <p class="eyebrow">02 — Gyerekszoba</p>
+        <h3>Egyedi gyerekszobák</h3>
+        <p>Egyedi gyerekszobáink mindig a megrendelővel szoros együttműködésben, minden egyes részletet alaposan megrágva, meggondolva alakítunk ki. Ebbe az együttműködésbe a szoba leendő tulajdonosát is szívesen bevonom, sőt ha szeretne a bútorának készítésébe is bekapcsolódhat.</p>
+        <p>A gyerekbútorok tervezésénél inkább a játékosság és a bátrabb vonalvezetés a meghatározó irány a számomra. A funkcionalitás terén törekszem arra, hogy minél hosszabb ideig használhassa kis lakója a szobát és mégis rendelkezzen a gyermekbútorok méretbeli és esztétikai sajátosságaival.</p>
+        <p>A gyerekterekben különösen szívesen dolgozom, hiszen életre szóló élménnyel gazdagíthatom a piciket, akik a bútoraim között töltik életük meghatározó pillanatait, amit „gyermekkorom"-ként fognak emlegetni.</p>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-img">
+        <img src="images/office.jpg" alt="Szekreter és home office" />
+      </div>
+      <div class="product-text">
+        <p class="eyebrow">03 — Home office</p>
+        <h3>Szekreter és home office</h3>
+        <p>Nem ritka manapság, hogy otthon kell irodai munkát végeznünk, vagy pedig a mindennapos működésünket kiszolgáló adminisztratív feladatokkal kapcsolatban számítógépet kell használnunk.</p>
+        <p>Az interneten való kalandozás nélkülözhetetlen része lett életünknek, de a gépet és a perifériákat cseppet sem könnyű dolog a harmónikus lakberendezés részévé tenni. A tervezőket már régóta foglalkoztatja, hogy miként lehet megoldani a mai kisiroda műanyag gépezeteinek funkcionális használatát és egyben úgy elrejteni ezeket a cseppet sem bájos megjelenésű eszközöket, hogy ne bontsák meg a jól megalkotott lakóterek összhangját.</p>
+        <p>A régi szekreterek mintájára készítünk olyan íróasztalokat is amelyek be tudják fogadni a korszerű irodatechnikákat (számítógép ház vagy nyomtató befogadására alkalmas ajtóval elzárt részek, kis fiókok a vezetékeknek, csatlakozóknak) így akár 80 cm széles szekreterben teljesen el tud tűnni az otthoni iroda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="master" id="magamrol">
+  <div class="container">
+    <div class="master-grid">
+      <div class="master-img">
+        <img src="images/master.jpg" alt="Sárkány Péter — a Practic Romantic mestere" />
+      </div>
+      <div class="master-text">
+        <p class="eyebrow">Magamról</p>
+        <h2>Sárkány Péter</h2>
+        <p>Bemutatkozom, Sárkány Péter vagyok…</p>
+        <p>Szüleim művészetekben jártas emberek, így otthon mindig találhattam olyan anyagokat, amikből lehetett „valamit csinálni". Kezdetben Édesapámmal, később már magam is készítettem tárgyakat, ám inkább csak az alkotás öröméért. Az elmúlt évtizedekben tervezői munkám a bútorok és a lakberendezés területén bontakozott ki.</p>
+        <p>Műhelyemben egyedi tömör fenyő és kovácsoltvas bútorok készülnek, a század eleji ónémet, angol, és a magyar paraszti bútorok vonalvezetését továbbörökítve.</p>
+        <p>Lakberendezői munkám során a különböző méretű terekben a jól működő funkciók és egyben bensőséges hangulat megteremtése a vezérfonal a számomra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values" id="jellemzok">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Miért minket?</p>
+      <h2>Termékgyártásunk legfontosabb jellemzői</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value">
+        <div class="value-num">i.</div>
+        <h3>Hazai</h3>
+        <p>Magyar szellemi termék, magyar kezek munkájával.</p>
+      </div>
+      <div class="value">
+        <div class="value-num">ii.</div>
+        <h3>Természetes</h3>
+        <p>Amellett, hogy otthonos és meghitt hangulatúak termékeink, természetes anyagokból készülnek.</p>
+      </div>
+      <div class="value">
+        <div class="value-num">iii.</div>
+        <h3>Időtálló</h3>
+        <p>Az általunk készített tömörfa bútorok masszívak és hosszú életűek.</p>
+      </div>
+      <div class="value">
+        <div class="value-num">iv.</div>
+        <h3>Neked készül</h3>
+        <p>A szükségleteidnek megfelelő bútorokat készítünk romantikus stílusban, a tervezésnél veled együttműködve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial" id="velemenyek">
+  <div class="container">
+    <p class="eyebrow" style="color:rgba(250,247,242,0.7);margin-bottom:32px">Rólunk mondták</p>
+    <blockquote>„Kedves Peter! Először életemben a Veranda magazinban találkoztam a bútoraiddal, mióta pedig felfedeztem a facebook oldaladat, mint egy hangulatos képeskönyvet, úgy nézegetem gyönyörködve a mesés bútoraiddal kibélelt szobákat, konyhákat… egytől-egyig csodálatosak, szívmelengetőek, tele fantáziával és szeretettel!"</blockquote>
+    <cite>— Szilvi</cite>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Rólunk írták</p>
+      <h2>Sajtó és portfólió</h2>
+    </div>
+    <div class="gallery-grid">
+      <a href="images/press-1.jpg" target="_blank"><img src="images/press-1.jpg" alt="Sajtómegjelenés 1" /></a>
+      <a href="images/press-2.jpg" target="_blank"><img src="images/press-2.jpg" alt="Sajtómegjelenés 2" /></a>
+      <a href="images/press-3.jpg" target="_blank"><img src="images/press-3.jpg" alt="Sajtómegjelenés 3" /></a>
+      <a href="images/press-4.jpg" target="_blank"><img src="images/press-4.jpg" alt="Sajtómegjelenés 4" /></a>
+      <a href="images/press-5.jpg" target="_blank"><img src="images/press-5.jpg" alt="Sajtómegjelenés 5" /></a>
+      <a href="images/press-6.jpg" target="_blank"><img src="images/press-6.jpg" alt="Sajtómegjelenés 6" /></a>
+      <a href="images/press-7.jpg" target="_blank"><img src="images/press-7.jpg" alt="Sajtómegjelenés 7" /></a>
+      <a href="images/press-8.jpg" target="_blank"><img src="images/press-8.jpg" alt="Sajtómegjelenés 8" /></a>
+      <a href="images/press-9.jpg" target="_blank"><img src="images/press-9.jpg" alt="Sajtómegjelenés 9" /></a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kapcsolat">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Kapcsolat</p>
+      <h2>Látogass meg minket egy előre megbeszélt időpontban!</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-row">
+          <div>
+            <p class="label">Cím</p>
+            <p class="value"><strong>1084 Budapest, József utca 25.</strong></p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div>
+            <p class="label">E-mail</p>
+            <p class="value"><a href="mailto:info@practic.hu">info@practic.hu</a></p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div>
+            <p class="label">Telefon</p>
+            <p class="value"><a href="tel:+36209429344">+36 20 942 9344</a></p>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="mailto:info@practic.hu?subject=Ajánlatkérés%20-%20Practic%20Romantic">Ajánlatot kérek</a>
+          <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&destination=1084%C2%A0Budapest%2C%20J%C3%B3zsef%20utca%2025." target="_blank" rel="noopener">Útvonalak</a>
+        </div>
+      </div>
+      <div class="contact-img">
+        <img src="images/workshop.jpg" alt="Practic Romantic műhely bejárata" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="brand">Practic Romantic <small style="display:inline">· Bútormanufaktúra · anno 1992</small></p>
+  <p style="margin-top:12px">1084 Budapest, József utca 25. · <a href="tel:+36209429344">+36 20 942 9344</a> · <a href="mailto:info@practic.hu">info@practic.hu</a></p>
+  <p style="margin-top:16px;opacity:0.6">© <span id="y"></span> Practic Romantic Bútormanufaktúra. Minden jog fenntartva.</p>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+
+</body>
+</html>
